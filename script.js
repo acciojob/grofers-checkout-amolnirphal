@@ -1,36 +1,35 @@
 const getSumBtn = document.createElement("button");
-getSumBtn.append("Get Total Price");
+
+getSumBtn.textContent = "Get Total Price";
+
 document.body.appendChild(getSumBtn);
 
-const getSum = () => {
-//Add your code here
-  const getSumBtn = document.createElement("button");
-getSumBtn.append("Get Total Price");
-document.body.appendChild(getSumBtn);
+function getSum() {
+  const prices = document.querySelectorAll(".price");
 
-const getSum = () => {
-    const prices = document.querySelectorAll(".price");
-    
-    let total = 0;
+  let total = 0;
 
-    prices.forEach(price => {
-        total += Number(price.textContent);
-    });
+  prices.forEach((price) => {
+    total += Number(price.textContent);
+  });
 
-    // create new row
-    const table = document.querySelector("table");
-    const row = document.createElement("tr");
+  const table = document.querySelector("table");
 
-    const cell = document.createElement("td");
-    cell.colSpan = 2;
-    cell.textContent = total;
+  // Remove previous total row if button is clicked again
+  const oldRow = document.getElementById("total-row");
+  if (oldRow) {
+    oldRow.remove();
+  }
 
-    row.appendChild(cell);
-    table.appendChild(row);
-};
+  const row = document.createElement("tr");
+  row.id = "total-row";
 
-getSumBtn.addEventListener("click", getSum);
-};
+  const cell = document.createElement("td");
+  cell.colSpan = 2;
+  cell.textContent = total;
+
+  row.appendChild(cell);
+  table.appendChild(row);
+}
 
 getSumBtn.addEventListener("click", getSum);
-
